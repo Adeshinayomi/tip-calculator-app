@@ -13,31 +13,56 @@
   
   <title>Frontend Mentor | Tip calculator app</title>
 </head>
-<body>
+<body class="bg-Grey200 font-mono">
+  <header class="w-full py-10 flex flex-col justify-center items-center">
+    <img src="images/logo.svg" alt="">
+  </header> 
+  <main class="w-full h-full p-4 rounded-t-[2rem] bg-White grid gap-8 md:grid-cols-2 md:w-2/3 md:mx-auto md:rounded-[2rem] md:h-auto md:gap-1 md:py-8">
+    <div class="grid gap-8">
+      <form class="grid px-4 gap-2 mt-5 relative">
+        <label for="bill" class="text-xl text-Grey400 font-bold">Bill</label>
+        <img src="images/icon-dollar.svg" class="absolute top-10 left-10 my-3" alt="">
+        <input type="number" placeholder="0" class="bg-Grey50 text-right rounded-md p-3 font-bold text-xl text-Green900 placeholder:text-right placeholder:text-xl focus:outline-none focus:border-2 focus:border-Green400">
+      </form>
+      <div class="grid gap-2 px-4">
+        <h1 class="text-xl text-Grey400  font-bold">Select Tip %</h1>
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+          <button class="px-6 py-2 bg-Green900 rounded-md text-White text-2xl hover:bg-Green400">5%</button>
+          <button class="px-6 py-2 bg-Green900 rounded-md text-White text-2xl hover:bg-Green400">10%</button>
+          <button class="px-6 py-2 bg-Green900 rounded-md text-White text-2xl hover:bg-Green400">15%</button>
+          <button class="px-6 py-2 bg-Green900 rounded-md text-White text-2xl hover:bg-Green400">20%</button>
+          <button class="px-6 py-2 bg-Green900 rounded-sm text-White text-2xl hover:bg-Green400">25%</button>
+          <input type="text" class="px-6 bg-Grey50 rounded-md text-right font-bold text-xl text-Green900 placeholder:text-2xl placeholder:text-Green900 placeholder:font-bold placeholder:text-right md:placeholder:text-center md:px-2 focus:outline-none focus:border-2 focus:border-Green400" placeholder="Custom">
+        </div>
+      </div>
+      <form class="px-6 grid gap-2 relative">
+        <label for="people" class="text-xl text-Grey400 font-bold">Number of People</label>
+        <span class="hidden text-red-600 font-medium flex absolute right-10">Can't be zero</span>
+        <img src="images/icon-person.svg" class="absolute top-10 my-3 left-10" alt="">
+        <input type="number" placeholder="0" id="people" class="w-full p-3 bg-Grey50 rounded-md text-right font-bold text-xl text-Green900 placeholder:text-right placeholder:text-xl focus:outline-none focus:border-2 focus:border-Green900">
+      </form>
+    </div>
+    
+    <div class="mx-4 grid gap-8 p-6 bg-Green900 rounded-[1rem] md:flex md:flex-col md:relative">
+      <div class="flex justify-between items-center">
+        <p class="grid text-White">Tip Amount <span class="text-Grey400">/ person</span></p>
+        <h2 class="text-4xl font-bold text-Green400">
+          $0.00
+        </h2>
+      </div>
+      <div class="flex justify-between items-center">
+        <p class="grid text-White text-md">Total <span class="text-Grey400">/ person</span></p>
+        <h2 class="text-4xl font-bold text-Green400">
+          $0.00
+        </h2>
+      </div>
+      <button class="p-2 rounded-md bg-Green400 hover:bg-Green400 font-bold text-Green900 md:absolute md:bottom-0 md:left-0 md:w-5/6 md:my-6 md:mx-8">RESET</button>
+    </div>
+  </main>
 
-  Bill
-
-  Select Tip %
-  5%
-  10%
-  15%
-  25%
-  50%
-  Custom
-
-  Number of People
-
-  Tip Amount
-  / person
-
-  Total
-  / person
-
-  Reset
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="https://github.com/adeshinayomi">Your Name Here</a>.
+  <div class="attribution hidden md:flex md:justify-center">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" class="mx-1">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/adeshinayomi" class="mx-1">Adeshina</a>.
   </div>
 
   <script src="script.js"></script>
