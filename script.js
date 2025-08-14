@@ -22,14 +22,34 @@ bill.addEventListener('keyup',(e)=>{
     const total=totalPerPerson+totalTip
     tipAmount.innerHTML=`$${Math.floor((totalTip)*100)/100}`;
     totalAmount.innerHTML=`$${total.toFixed(2)}`
+    document.querySelector('.reset').classList.add('bg-Green400')
+    document.querySelector('.reset') .classList.remove('bg-cyan-800')
+
+    if(tipAmount.innerHTML === '$NaN'){
+        tipAmount.innerHTML=`$0.00`
+        totalAmount.innerHTML=`$0.00`
+    }
 })
 person0.addEventListener('keyup',(e)=>{
+    if(person0.value === ''){
+        person0.classList.remove('focus:border-Green900')
+        person0.classList.add('focus:border-red-400')
+        document.querySelector('.error').classList.remove('hidden')
+    }else{
+        document.querySelector('.error').classList.add('hidden')
+         person0.classList.add('focus:border-Green900')
+        person0.classList.remove('focus:border-red-400')
+    }
     person=Number(person0.value)
     totalPerPerson=billl/person
     totalTip=totalPerPerson*tip
     const total=totalPerPerson+totalTip
     tipAmount.innerHTML=`$${Math.floor((totalTip)*100)/100}`;
     totalAmount.innerHTML=`$${total.toFixed(2)}`
+        if(tipAmount.innerHTML === '$Infinity' || tipAmount.innerHTML === '$NaN'){
+        tipAmount.innerHTML=`$0.00`
+        totalAmount.innerHTML=`$0.00`
+    }
 })
 custom.addEventListener('keyup',()=>{
     const id=Number(custom.value)
@@ -53,10 +73,12 @@ btns.forEach((btn)=>{
 })
 
 document.querySelector('.reset').addEventListener('click',()=>{
-    totalAmount.innerHTML=''
-    tipAmount.innerHTML=''
+    totalAmount.innerHTML='$0.00'
+    tipAmount.innerHTML='$0.00'
     bill.value=''
     person0.value=''
+    document.querySelector('.reset').classList.remove('bg-Green400')
+    document.querySelector('.reset').classList.add('bg-cyan-800')
 })
 
 // console.log(totalPerPerson)
